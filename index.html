@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice Translator · Hollowboat</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Voice translator</h1>
+      <p>Speak or type in one language. Read and listen in another.</p>
+    </header>
+    <div class="panels">
+      <section aria-label="Input">
+        <label for="source">Speak or type in</label>
+        <select id="source"></select>
+        <textarea id="input" aria-label="Text to translate" placeholder="Type here or start speaking" dir="auto" maxlength="5000"></textarea>
+        <div class="actions">
+          <button type="button" id="mic" class="primary" aria-pressed="false">Start listening</button>
+          <button type="button" id="translate">Translate</button>
+        </div>
+      </section>
+      <section aria-label="Translation">
+        <label for="target">Translate to</label>
+        <select id="target"></select>
+        <textarea id="output" aria-label="Translation" placeholder="Your translation appears here" readonly dir="auto"></textarea>
+        <div class="actions">
+          <button type="button" id="play" class="primary" disabled>Play audio</button>
+          <button type="button" id="download" disabled>Download WAV</button>
+          <button type="button" id="share" disabled>Share audio</button>
+        </div>
+        <audio id="audio" controls hidden></audio>
+      </section>
+    </div>
+    <div class="options">
+      <label><input type="checkbox" id="live" checked> Live translation</label>
+      <p id="status" role="status">Ready</p>
+    </div>
+    <p class="note">Microphone and online translation may use external services. You can type if microphone access is unavailable.</p>
+  </main>
+  <footer>Hollowboat</footer>
+</body>
+</html>
